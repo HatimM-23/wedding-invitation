@@ -3,7 +3,7 @@
 const RSVP_WEB_APP_URL='https://script.google.com/macros/s/AKfycbxd2l0pNQdUAKRu9d-gumHrqz3GzcHuIdDFL1vZJfZs5iuzrlsLyPrjVK-x7TDFQX0x/exec';
 const $=id=>document.getElementById(id);
 const form=$('rsvpForm'),dialog=$('rsvpDialog'),retry=$('tryAgain'),thanks=$('thanks'),error=$('rsvpError'),send=$('rsvpSubmit');
-let pending=false;
+let pending=false,submitted=!!history.state?.weddingRsvpComplete;
 
 const open=d=>{document.body.style.overflow='hidden';d.showModal()};
 for(const d of [dialog,retry]){
@@ -14,7 +14,7 @@ $('rsvpYes').addEventListener('click',()=>{if(!pending){form.reset();error.hidde
 $('rsvpNo').addEventListener('click',()=>open(retry));
 
 function setPending(on){pending=on;send.disabled=on;send.textContent=on?'Sending response…':'Send response'}
-function complain(input,text){input.setCustomValidity(text);input.reportValidity()}
+function complain(input,text){say(text);input.setCustomValidity(text);input.reportValidity()}
 
 function submitToSheet(payload){
   return new Promise((resolve,reject)=>{
@@ -37,12 +37,18 @@ function submitToSheet(payload){
   });
 }
 
-form.addEventListener('input',()=>{for(const i of form.elements)i.setCustomValidity?.('')});
+const fields=[...form.querySelectorAll('input:not(.honeypot)')];
+const say=text=>{error.textContent=text;error.hidden=false};
+form.addEventListener('input',()=>{for(const i of fields)i.setCustomValidity('');error.hidden=true});
+// also said in writing, because some in-app browsers do not show the built-in warning bubble
+form.addEventListener('invalid',()=>{if(error.hidden)say('Please check that every field is filled in correctly.')},true);
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(pending||!form.reportValidity())return;
   const place=$('arrivalLocation'),arrive=$('arrivalDate'),leave=$('departureDate'),arriveAt=$('arrivalTime'),leaveAt=$('departureTime'),phone=$('whatsappNumber').value.replace(/\D/g,'');
-  if(!place.value.trim())return complain(place,'Please enter your arrival location.');
+  // spaces alone do not count as an answer
+  const blank=fields.find(i=>!i.value.trim());
+  if(blank)return complain(blank,'Please fill in this field.');
   if(!/^\d{10}$/.test(phone))return complain($('whatsappNumber'),'Enter a valid 10-digit WhatsApp number.');
   if(leave.value<arrive.value)return complain(leave,'Departure date must be on or after the arrival date.');
   if(leave.value===arrive.value&&leaveAt.value<=arriveAt.value)return complain(leaveAt,'Departure time must be after the arrival time.');
@@ -52,18 +58,22 @@ form.addEventListener('submit',async e=>{
     thanks.hidden=false;
     dialog.close();form.reset();
     document.body.style.overflow='hidden';
+    submitted=true;
     history.pushState({weddingRsvpComplete:true},'','#thank-you');
     thanks.focus({preventScroll:true});
   }catch(err){
     console.error('RSVP submission failed:',err);
-    error.textContent=err.message||'Something went wrong. Please try again.';error.hidden=false;
+    say(err.message||'Something went wrong. Please try again.');
     error.scrollIntoView({block:'nearest'});
   }finally{setPending(false)}
 });
-// Back from the thank-you screen returns to the landing page
-addEventListener('popstate',()=>{
-  if(thanks.hidden)return;
-  thanks.hidden=true;document.body.style.overflow='';
-  dispatchEvent(new Event('invite:close'));
+// Once an RSVP is sent, going back (or forward, or returning from another site) always leads to the landing page
+function toLanding(){
+  thanks.hidden=true;
+  for(const d of [dialog,retry])if(d.open)d.close();
+  document.body.style.overflow='';
   history.replaceState(null,'',location.pathname+location.search);
-});
+  dispatchEvent(new Event('invite:close'));
+}
+addEventListener('popstate',()=>{if(submitted)toLanding()});
+addEventListener('pageshow',e=>{if(e.persisted&&submitted)toLanding()});

@@ -129,9 +129,10 @@
   <!-- Footer -->
   <footer class="foot-note">
     <img class="rule rv" src="/art/rule.webp" alt="">
+    <p class="foot-msg rv">Your presence means the world to us. If you need any help along the way, we are just a call away.</p>
     <p class="foot-title rv">Emergency contact</p>
     <p class="foot-name rv">Hatim Merchant</p>
-    <a class="foot-call rv" href="tel:+918888257452" aria-label="Call Hatim Merchant on 8888257452">8888257452</a>
+    <p class="foot-phone rv">Phone: <a href="tel:+918888257452">8888257452</a></p>
   </footer>
 </main>
 
@@ -142,8 +143,9 @@
   <p class="sheet-eyebrow">With joy, we’ll save you a place</p>
   <h2 id="rsvpTitle">Kindly join us</h2>
   <p class="sheet-intro">Please share your details so we can welcome you warmly.</p>
+  <p class="sheet-required">All fields are required</p>
   <form id="rsvpForm">
-    <label>Your name<input id="guestName" name="guestName" type="text" autocomplete="name" placeholder="Enter your full name" required></label>
+    <label>Your name<input id="guestName" name="guestName" type="text" autocomplete="name" placeholder="Enter your full name" minlength="2" maxlength="100" required></label>
     <label>WhatsApp number<input id="whatsappNumber" name="whatsappNumber" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" minlength="10" title="Enter a 10-digit WhatsApp number" required></label>
     <label>Arrival location<input id="arrivalLocation" name="arrivalLocation" type="text" autocomplete="address-level2" placeholder="City / airport / railway station" maxlength="150" required></label>
     <div class="sheet-grid">
@@ -152,7 +154,7 @@
       <label>Departure date<input id="departureDate" name="departureDate" type="date" required></label>
       <label>Departure time<input id="departureTime" name="departureTime" type="time" required></label>
       <label>Number of guests<input id="guestCount" name="guestCount" type="number" inputmode="numeric" min="1" max="30" step="1" placeholder="e.g. 2" required></label>
-      <label>Mode of transport<input id="transportMode" name="transportMode" type="text" placeholder="Flight, train, car…" required></label>
+      <label>Mode of transport<input id="transportMode" name="transportMode" type="text" placeholder="Flight, train, car…" maxlength="100" required></label>
     </div>
     <p class="sheet-error" id="rsvpError" role="alert" hidden></p>
     <button class="pill solid" id="rsvpSubmit" type="submit">Send response</button>
@@ -168,7 +170,7 @@
 </dialog>
 
 <section class="thanks" id="thanks" role="status" aria-live="polite" tabindex="-1" hidden>
-  <div><img class="thanks-seal" src="/art/seal.webp" alt=""><p class="sheet-eyebrow">Response received</p><h2>Thank you for joining us</h2><img class="rule" src="/art/rule.webp" alt=""><p>We can’t wait to celebrate together.</p><p class="thanks-sign">Murtuza &amp; Zahabiya</p></div>
+  <div><img class="thanks-seal" src="/art/seal.webp" alt=""><p class="sheet-eyebrow">Response received</p><h2>Thank you for joining us</h2><img class="rule" src="/art/rule.webp" alt=""><p>Your response means a lot to us.<br>We can’t wait to celebrate together.</p><p class="thanks-sign">Murtuza &amp; Zahabiya</p></div>
 </section>
 <iframe id="rsvpFrame" name="rsvpFrame" title="RSVP submission" class="rsvp-frame" aria-hidden="true" tabindex="-1"></iframe>
 <script type="module" src="/src/main.js"></script>
