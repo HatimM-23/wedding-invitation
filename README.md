@@ -24,7 +24,7 @@ On this computer PowerShell blocks `npm`, so use `npm.cmd`:
 Use `art-tools/source/wardrobe-guidelines.webp` (22 Nov 2026). The older PNG on the original site still mentions and shows sarees, which were removed.
 
 ## Envelope
-The opening uses four layers cut from the landing photo by `art-tools/envelope.js` (`buildEnvelope()`). If `landing-background` changes, rebuild them and re-measure `E` in `src/js/landing.js`.
+The opening uses four layers cut from the landing photo by `art-tools/envelope.js` (`buildEnvelope()`). They are drawn, invisibly, before the tap (`prime()`), because a layer that appears late would show the letter without its envelope. If `landing-background` changes, rebuild them and re-measure `E` in `src/js/landing.js`.
 
 ## Colours
 `art-tools/ivory.js` recolours everything to the landing page's palette. Remove it from `art-tools/tools.html` and run `buildAll`'s two halves (`build()`, `buildWardrobe()`) for the earlier burgundy version.
@@ -32,4 +32,4 @@ The opening uses four layers cut from the landing photo by `art-tools/envelope.j
 ## RSVP
 `src/js/rsvp.js` posts to the original Google Apps Script. **The local site is connected to the real sheet**, so a test submission adds a real row. The copy of the script in the old project does not save Arrival Location or any "No" reply.
 
-The arrival city is sent as `arrivalLocation`, the name the Apps Script has always required. The form also sends `departureCity`, and `arrivalTime` and `departureTime` as 24-hour `HH:MM`. The Apps Script ignores those three until it is updated to save them.
+The arrival city is sent as `arrivalLocation` and the arrival transport as `transportMode`, the names the Apps Script has always required. The form also sends `departureCity`, `departureTransport`, and `arrivalTime` and `departureTime` as 24-hour `HH:MM`. The Apps Script ignores those four until it is updated to save them.

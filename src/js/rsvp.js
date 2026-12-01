@@ -54,10 +54,11 @@ form.addEventListener('submit',async e=>{
   if(leave.value===arrive.value&&leaveAt.value<=arriveAt.value)return complain(leaveAt,'Departure time must be after the arrival time.');
   error.hidden=true;setPending(true);
   try{
-    // arrivalLocation is the Apps Script's name for the arrival city
+    // arrivalLocation and transportMode are the Apps Script's names for the arrival city and arrival transport
     await submitToSheet({guestName:$('guestName').value.trim(),whatsappNumber:phone,
-      arrivalLocation:$('arrivalCity').value.trim(),arrivalDate:arrive.value,arrivalTime:arriveAt.value,
-      departureCity:$('departureCity').value.trim(),departureDate:leave.value,departureTime:leaveAt.value,guestCount:$('guestCount').value,transportMode:$('transportMode').value.trim(),website:$('rsvpWebsite').value});
+      arrivalLocation:$('arrivalCity').value.trim(),arrivalDate:arrive.value,arrivalTime:arriveAt.value,transportMode:$('arrivalTransport').value.trim(),
+      departureCity:$('departureCity').value.trim(),departureDate:leave.value,departureTime:leaveAt.value,departureTransport:$('departureTransport').value.trim(),
+      guestCount:$('guestCount').value,website:$('rsvpWebsite').value});
     thanks.hidden=false;
     dialog.close();form.reset();
     document.body.style.overflow='hidden';

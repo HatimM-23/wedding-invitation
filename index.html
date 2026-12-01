@@ -24,8 +24,8 @@
 <!-- Landing page: the envelope. Layers: photo, then (while opening) table and lined flap, the page itself, pocket and closed flap -->
 <section class="landing" id="landing" aria-label="Wedding invitation opening">
   <img class="scene-image" id="sceneImage" src="/art/landing-background.webp" fetchpriority="high" decoding="async" alt="" draggable="false">
-  <div class="env-stage" data-layer="back"><img class="plate" src="/art/env-plate.webp" fetchpriority="low" decoding="async" alt=""><img class="flap-back" src="/art/env-back.webp" fetchpriority="low" decoding="async" alt=""></div>
-  <div class="env-stage" data-layer="front"><img class="lower" src="/art/env-lower.webp" fetchpriority="low" decoding="async" alt=""><img class="flap-front" src="/art/env-front.webp" fetchpriority="low" decoding="async" alt=""></div>
+  <div class="env-stage" data-layer="back"><img class="plate" src="/art/env-plate.webp" fetchpriority="low" decoding="sync" alt=""><img class="flap-back" src="/art/env-back.webp" fetchpriority="low" decoding="sync" alt=""></div>
+  <div class="env-stage" data-layer="front"><img class="lower" src="/art/env-lower.webp" fetchpriority="low" decoding="sync" alt=""><img class="flap-front" src="/art/env-front.webp" fetchpriority="low" decoding="sync" alt=""></div>
   <div class="scene-tone" aria-hidden="true"></div><i class="edge top"></i><i class="edge bottom"></i>
   <p class="open-prompt" aria-hidden="true"><span></span><b>Click to open</b><span></span></p>
   <button class="open-target" id="openTarget" type="button" disabled aria-label="Open the wedding invitation from Murtuza and Zahabiya"></button>
@@ -156,6 +156,7 @@
         <label>Arrival date<input id="arrivalDate" name="arrivalDate" type="date" required></label>
         <label>Arrival time<input id="arrivalTime" name="arrivalTime" type="time" required></label>
       </div>
+      <label>Arrival mode of transport<input id="arrivalTransport" name="arrivalTransport" type="text" autocomplete="off" placeholder="Flight, train, car…" maxlength="100" required></label>
     </div>
     <div class="sheet-part" role="group" aria-labelledby="departureTitle">
       <h3 id="departureTitle">Departure details</h3>
@@ -164,10 +165,10 @@
         <label>Departure date<input id="departureDate" name="departureDate" type="date" required></label>
         <label>Departure time<input id="departureTime" name="departureTime" type="time" required></label>
       </div>
+      <label>Departure mode of transport<input id="departureTransport" name="departureTransport" type="text" autocomplete="off" placeholder="Flight, train, car…" maxlength="100" required></label>
     </div>
-    <div class="sheet-grid sheet-last">
+    <div class="sheet-last">
       <label>Number of guests<input id="guestCount" name="guestCount" type="number" inputmode="numeric" min="1" max="30" step="1" placeholder="e.g. 2" required></label>
-      <label>Mode of transport<input id="transportMode" name="transportMode" type="text" placeholder="Flight, train, car…" maxlength="100" required></label>
     </div>
     <p class="sheet-error" id="rsvpError" role="alert" hidden></p>
     <button class="pill solid" id="rsvpSubmit" type="submit">Send response</button>

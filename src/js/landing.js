@@ -8,7 +8,7 @@ history.scrollRestoration='manual';
 // The envelope in the photo: top-left corner, the directions along its top edge and down its side, and its tilt.
 const E={x:95,y:668,u:[.9908,-.1355],v:[.1355,.9908],tilt:7.788*Math.PI/180},AXIS='.9908,-.1355,0';
 const LETTER={width:610,left:48,start:28};          // in photo pixels, measured inside the envelope
-const T={flap:1900,letter:1050,reveal:3350,end:4700}; // milliseconds; the stages overlap, nothing waits for anything
+const T={insideShown:120,letterShown:300,flap:1900,letter:1050,reveal:3350,end:4700}; // milliseconds; the stages overlap, nothing waits for anything
 const clamp=n=>Math.max(0,Math.min(1,n)),span=(t,a,b)=>clamp((t-a)/(b-a)),mix=(a,b,k)=>a+(b-a)*k;
 const sine=t=>.5-.5*Math.cos(Math.PI*t),smooth=t=>t*t*t*(t*(t*6-15)+10);
 
@@ -37,24 +37,28 @@ async function open(){
   if(run){if(run.anims&&performance.now()-run.began>800)run.anims.forEach(a=>{try{a.finish()}catch{}});return}
   run={};
   landing.classList.add('is-waiting');
-  const complete=await Promise.race([layers,wait(5000).then(()=>false)]);
+  const complete=await Promise.race([ready,wait(5000).then(()=>false)]);
   landing.classList.remove('is-waiting');
   if(still){dispatchEvent(new Event('invite:open'));return done()}
   if(!complete)return fadeIn();
   const s=fit(),W=landing.clientWidth,h=landing.clientHeight;
+  page.style.opacity=0;
   document.body.classList.add('playing');
   const w=page.offsetWidth,N=141,F=Array.from({length:N},(_,i)=>frame(i/(N-1)*T.end,s,W,w,h)),o={duration:T.end,fill:'both',easing:'linear'};
   // at the very end the page sits exactly where it will stay
   const left=(W-w)/2;F[N-1].page=`matrix(1, 0, 0, 1, ${left}, 0)`;
   const fade=(a,b)=>[{opacity:1},{opacity:1,offset:a/T.end},{opacity:0,offset:b/T.end},{opacity:0}];
+  // what is inside the envelope appears only once the flap is moving, while it is still covered
+  const appear=(a,from)=>[{opacity:from},{opacity:from,offset:a/T.end},{opacity:1,offset:(a+60)/T.end}];
   const scene=F.map(f=>({transform:f.scene}));
   run.began=performance.now();
   run.anims=[
     page.animate(F.map(f=>({transform:f.page})),o),
+    page.animate([...appear(T.letterShown,0),{opacity:1}],o),
     backStage.animate(scene,o),frontStage.animate(scene,o),
     front.animate(F.map(f=>({transform:`rotate3d(${AXIS},${Math.min(90,f.angle).toFixed(3)}deg)`,opacity:f.angle<90?1:0})),o),
     back.animate(F.map(f=>({transform:`rotate3d(${AXIS},${(Math.max(90,f.angle)-180).toFixed(3)}deg)`,opacity:f.angle<90?0:1})),o),
-    backStage.animate(fade(3100,4300),o),frontStage.animate(fade(3500,4400),o),photo.animate(fade(2400,3600),o),
+    backStage.animate([...appear(T.insideShown,.01),...fade(3100,4300).slice(1)],o),frontStage.animate(fade(3500,4400),o),photo.animate(fade(2400,3600),o),
     landing.animate([{backgroundColor:'#F6F0E5'},{backgroundColor:'#F6F0E5',offset:.5},{backgroundColor:'#EAD9C6'}],o),
   ];
   // the arch begins to draw itself from the bottom up while the letter is still settling
@@ -64,7 +68,7 @@ async function open(){
 }
 function done(){
   document.body.classList.remove('playing','fading');document.body.classList.add('opened');
-  landing.hidden=true;run?.anims?.forEach(a=>a.cancel());scrollTo(0,0);run=null;
+  landing.hidden=true;run?.anims?.forEach(a=>a.cancel());page.style.opacity='';scrollTo(0,0);run=null;
 }
 // If any layer is missing (a very slow connection, or a picture that failed), the envelope would open broken:
 // the page fades in over it instead.
@@ -80,7 +84,22 @@ async function fadeIn(){
 const usable=i=>i.decode().catch(()=>{if(!(i.complete&&i.naturalWidth))throw new Error(i.src)});
 const other=n=>{const i=new Image();i.src=`${import.meta.env.BASE_URL}art/${n}.webp`;return i};
 const layers=Promise.all([...landing.querySelectorAll('img'),...page.querySelectorAll('.hang img'),other('paper'),other('arch-col')].map(usable)).then(()=>true,()=>false);
+// Pictures that have only just become visible can be drawn a moment late, and the letter would show without the
+// envelope around it. So the layers are drawn in place from the start, too faintly to see, and a tap only turns them up.
+function prime(){
+  const {k,x,y}=fit();
+  for(const stage of [backStage,frontStage])stage.style.transform=`matrix(${k},0,0,${k},${x},${y})`;
+  landing.classList.add('is-primed');
+}
+const nextFrame=()=>new Promise(requestAnimationFrame);
+const ready=layers.then(async ok=>{
+  if(ok&&!still){prime();await Promise.race([nextFrame().then(nextFrame).then(nextFrame),wait(300)])}
+  return ok;
+});
+const place=()=>{if(!run&&!landing.hidden&&landing.classList.contains('is-primed'))prime()};
+addEventListener('resize',place);
+photo.addEventListener('animationend',place); // the photo has finished easing in
 wait(1000).then(()=>{tap.disabled=false});
 tap.addEventListener('click',open);
 // used when a guest presses Back after the RSVP thank-you
-addEventListener('invite:close',()=>{document.body.classList.remove('opened');landing.hidden=false;tap.disabled=false;scrollTo(0,0)});
+addEventListener('invite:close',()=>{document.body.classList.remove('opened');landing.hidden=false;tap.disabled=false;scrollTo(0,0);place()});

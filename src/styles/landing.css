@@ -27,11 +27,13 @@ body:not(.opened) .page{display:none}
 .plate{-webkit-mask:linear-gradient(transparent,#000 130px);mask:linear-gradient(transparent,#000 130px)}
 .flap-front,.flap-back{transform-origin:95px 668px;will-change:transform,opacity}
 .flap-back{opacity:0}
+/* already drawn before the tap, too faint to see */
+.landing.is-primed .env-stage{visibility:visible;opacity:.01}
 body.playing{overflow:hidden;min-height:100svh}
 body.playing .env-stage{visibility:visible}
 body:is(.playing,.fading) .open-prompt{opacity:0!important;transition:opacity .5s ease;animation:none;transform:translateX(-50%)}
 body.playing .edge,body.playing .scene-tone{opacity:0;transition:opacity 1s ease .3s}
-body.playing .page{display:block!important;position:fixed;z-index:2;left:0;top:0;margin:0;height:100svh;overflow:hidden;transform-origin:0 0;will-change:transform;box-shadow:0 5px 22px rgba(60,36,16,.4),0 0 0 1px rgba(150,110,70,.14)}
+body.playing .page{display:block!important;position:fixed;z-index:2;left:0;top:0;margin:0;height:100svh;overflow:hidden;transform-origin:0 0;will-change:transform,opacity;box-shadow:0 5px 22px rgba(60,36,16,.4),0 0 0 1px rgba(150,110,70,.14)}
 /* when the envelope cannot play: the page fades in above the landing */
 body.fading{overflow:hidden}
 body.fading .page{display:block!important;z-index:8}
