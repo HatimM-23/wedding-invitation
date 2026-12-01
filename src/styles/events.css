@@ -16,8 +16,9 @@
 .art img{width:105%;max-width:none;margin-left:-2%;filter:drop-shadow(0 5px 8px rgba(80,44,24,.26))}
 .flip .art img{margin-left:-3%}
 .txt h3{font-family:var(--script);font-weight:400;font-size:min(39px,9.2vw);line-height:1;color:var(--ink)}
-.txt p{font-size:16.5px;line-height:1.3;margin-top:7px;text-wrap:balance}
-.txt .when{font-weight:700;color:var(--goldtext)}
+.txt .ds{display:inline-grid;grid-template-columns:18px auto;gap:9px 8px;margin-top:9px;text-align:left;font-size:min(16.5px,4.3vw);font-weight:700;line-height:1.28;color:#3A2716}
+.txt .d{display:contents}
+.txt .ic{width:18px;height:18px;margin-top:1px;color:#8A5F2A}
 .row .txt{transition-delay:.2s}
 .petal{position:absolute;width:26px;z-index:1;pointer-events:none;filter:drop-shadow(0 6px 5px rgba(70,38,22,.3));animation:drift 9s ease-in-out infinite alternate}
 @keyframes drift{from{translate:0 -8px;rotate:-8deg}to{translate:7px 12px;rotate:14deg}}
