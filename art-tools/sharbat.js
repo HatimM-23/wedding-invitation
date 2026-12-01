@@ -1,38 +1,27 @@
-// Sharbat medallion: a glass of rose sharbat beside a brass surahi, painted into the original wreath and ring.
-function sharbatScene() {
-  const c = mk(640, 640), x = c.getContext('2d'); x.translate(20, 20);
-  const bg = x.createRadialGradient(300, 260, 40, 300, 300, 320); bg.addColorStop(0, '#FFFBF3'); bg.addColorStop(.6, '#FAEEDC'); bg.addColorStop(1, '#EBD3B4'); x.fillStyle = bg; x.beginPath(); x.arc(300, 300, 318, 0, 7); x.fill();
-  const soft = (cx, cy, rx, ry, a) => { x.save(); x.filter = 'blur(12px)'; x.fillStyle = `rgba(96,60,30,${a})`; x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, 7); x.fill(); x.restore() };
-  soft(392, 548, 118, 17, .42); soft(222, 538, 86, 14, .38);
-  // --- surahi
-  const brass = (x0, x1) => { const g = x.createLinearGradient(x0, 0, x1, 0);[[0, '#6d4a24'], [.14, '#b98d56'], [.3, '#f3dfb8'], [.4, '#fff4d8'], [.52, '#d2a76c'], [.74, '#93693a'], [.88, '#7a5329'], [1, '#c49a63']].forEach(s => g.addColorStop(...s)); return g };
-  x.lineCap = 'round'; for (const [w, k] of [[19, '#6a4722'], [14, '#b88a52'], [5, '#f2ddb2']]) { x.strokeStyle = k; x.lineWidth = w; x.beginPath(); x.moveTo(424 - (w === 5 ? 2 : 0), 196); x.bezierCurveTo(528, 168, 556, 306, 474, 356); x.stroke() }
-  const body = new Path2D('M362 296C286 322 268 416 304 478C320 506 342 518 356 522H442C458 518 482 504 496 474C526 408 508 326 434 296Z'), neck = new Path2D('M362 300C380 258 380 212 372 166H426C418 212 416 258 434 300Z'), lip = new Path2D('M330 146C352 152 368 160 372 170H427C431 150 427 138 420 133C392 124 356 130 330 146Z'), lid = new Path2D('M364 137C370 98 420 96 427 137Z'), foot = new Path2D('M350 520H448L470 549H328Z');
-  for (const [p, a, b] of [[foot, 326, 472], [body, 280, 514], [neck, 362, 434], [lid, 362, 428], [lip, 330, 430]]) { x.save(); x.shadowColor = 'rgba(70,42,16,.35)'; x.shadowBlur = 8; x.shadowOffsetY = 3; x.fillStyle = brass(a, b); x.fill(p); x.restore(); x.strokeStyle = 'rgba(90,58,24,.55)'; x.lineWidth = 2; x.stroke(p) }
-  x.fillStyle = brass(386, 406); x.beginPath(); x.arc(396, 92, 10, 0, 7); x.fill(); x.beginPath(); x.moveTo(389, 86); x.quadraticCurveTo(396, 74, 396, 62); x.quadraticCurveTo(396, 74, 403, 86); x.fill();
-  x.save(); x.clip(body); for (const [y, h, w] of [[322, 12, 5], [334, 12, 2], [470, 16, 2], [482, 16, 5]]) { x.strokeStyle = 'rgba(92,58,22,.6)'; x.lineWidth = w; x.beginPath(); x.ellipse(397, y, 124, h, 0, 0, 3.1416); x.stroke(); x.strokeStyle = 'rgba(255,240,206,.55)'; x.lineWidth = 1.4; x.beginPath(); x.ellipse(397, y + w * .7, 124, h, 0, 0, 3.1416); x.stroke() }
-  S.ev = tone(S.l2, [[0, 88, 56, 22], [.4, 150, 108, 60], [1, 226, 190, 134]], 1); S.ef = tone(S.f2, [[0, 94, 60, 26], [.5, 176, 132, 80], [1, 250, 226, 178]], 1); x.globalAlpha = .62; for (const [X, Y, r, f] of [[338, 412, 2.6, 0], [360, 438, .6, 0], [434, 438, -.6, 1], [458, 412, -2.6, 1], [397, 450, 1.57, 0], [397, 374, -1.57, 0], [318, 384, -1, 0], [480, 384, 1, 1]]) st(x, 'ev', X, Y, 46, r, !!f, .2); x.globalAlpha = .72; st(x, 'ef', 397, 412, 76, .1, false, .3); x.restore();
-  for (const y of [196, 206, 284]) { x.strokeStyle = 'rgba(90,56,22,.5)'; x.lineWidth = 2.4; x.beginPath(); x.ellipse(398, y, y > 250 ? 30 : 22, 5, 0, 0, 3.1416); x.stroke() }
-  // --- glass of rose sharbat
-  const L0 = y => 136 + (y - 214) * .094, R0 = y => 300 - (y - 214) * .094, shape = (y0, y1, b) => { const p = new Path2D(); p.moveTo(L0(y0), y0); p.bezierCurveTo(L0(y0) + 6, y0 + (y1 - y0) * .5, L0(y1) - 2, y1 - 20, L0(y1), y1); p.ellipse(218, y1, R0(y1) - 218, b, 0, 3.1416, 0, true); p.bezierCurveTo(R0(y1) + 2, y1 - 20, R0(y0) - 6, y0 + (y1 - y0) * .5, R0(y0), y0); p.ellipse(218, y0, R0(y0) - 218, b * 1.2, 0, 0, 3.1416, false); return p };
-  x.fillStyle = 'rgba(255,255,255,.42)'; x.fill(shape(214, 520, 14));
-  const liq = shape(270, 506, 12), g = x.createLinearGradient(0, 258, 0, 516);[[0, '#FCEBDD'], [.25, '#F5D0BE'], [.6, '#E2A593'], [1, '#B96F62']].forEach(s => g.addColorStop(...s)); x.fillStyle = g; x.fill(liq);
-  x.save(); x.clip(liq); const sh = x.createLinearGradient(140, 0, 298, 0);[[0, 'rgba(120,62,44,.34)'], [.2, 'rgba(255,255,255,.12)'], [.45, 'rgba(255,255,255,.2)'], [.8, 'rgba(120,62,44,.05)'], [1, 'rgba(120,62,44,.36)']].forEach(s => sh.addColorStop(...s)); x.fillStyle = sh; x.fillRect(120, 240, 200, 290);
-  const ice = (X, Y, w, a) => { x.save(); x.translate(X, Y); x.rotate(a); const q = x.createLinearGradient(-w / 2, -w / 2, w / 2, w / 2); q.addColorStop(0, 'rgba(255,255,255,.78)'); q.addColorStop(.5, 'rgba(255,240,236,.2)'); q.addColorStop(1, 'rgba(255,255,255,.5)'); x.fillStyle = q; x.beginPath(); x.roundRect(-w / 2, -w / 2, w, w, 10); x.fill(); x.strokeStyle = 'rgba(255,255,255,.34)'; x.lineWidth = 1.6; x.stroke(); x.restore() }; ice(180, 312, 54, .35); ice(244, 320, 58, -.28); ice(202, 372, 46, -.6); ice(258, 386, 40, .5);
-  for (let i = 0; i < 30; i++) { const X = rr(166, 270), Y = 506 - Math.pow(rnd(), 1.7) * 120; x.fillStyle = 'rgba(255,236,224,.28)'; x.beginPath(); x.arc(X, Y, 3.6, 0, 7); x.fill(); x.fillStyle = 'rgba(84,44,32,.5)'; x.beginPath(); x.ellipse(X, Y, 1.8, 1.3, rr(0, 3), 0, 7); x.fill() } x.restore();
-  x.fillStyle = '#FCEEE6'; x.beginPath(); x.ellipse(218, 270, R0(270) - 218 - 1, 16, 0, 0, 7); x.fill(); x.strokeStyle = 'rgba(206,140,134,.65)'; x.lineWidth = 2; x.stroke();
-  x.save(); x.lineWidth = 10; x.strokeStyle = '#8a6333'; x.beginPath(); x.moveTo(244, 276); x.lineTo(286, 118); x.stroke(); x.lineWidth = 6.5; x.strokeStyle = '#d9b47a'; x.stroke(); x.lineWidth = 2; x.strokeStyle = '#fff1cf'; x.stroke(); x.restore();
-  S.mint = tone(BARE.l2, [[0, 40, 58, 26], [.25, 96, 126, 62], [.6, 160, 182, 112], [1, 222, 230, 186]], .92); S.rosy = tone(BARE.f2, [[0, 110, 40, 50], [.35, 190, 98, 104], [.65, 232, 164, 160], [1, 255, 232, 226]], .9);
-  st(x, 'mint', 178, 246, 66, -2.5, false, .3); st(x, 'mint', 206, 232, 70, -1.5, false, .3); st(x, 'mint', 162, 262, 48, 2.9, false, .25); st(x, 'rosy', 206, 264, 62, .4, false, .35);
-  const glass = shape(214, 520, 14); x.strokeStyle = 'rgba(150,104,70,.5)'; x.lineWidth = 2.4; x.stroke(glass); x.save(); x.clip(glass); const hi = (X, w, a, y0, y1) => { const q = x.createLinearGradient(X, 0, X + w, 0); q.addColorStop(0, 'rgba(255,255,255,0)'); q.addColorStop(.5, `rgba(255,255,255,${a})`); q.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = q; x.beginPath(); x.moveTo(X, y0); x.lineTo(X + w, y0); x.lineTo(X + w + 10, y1); x.lineTo(X + 14, y1); x.fill() }; hi(150, 22, .85, 236, 500); hi(276, 10, .6, 240, 480); x.restore();
-  x.strokeStyle = '#8d6535'; x.lineWidth = 7; x.beginPath(); x.ellipse(218, 214, 82, 17, 0, 0, 7); x.stroke(); x.strokeStyle = '#e3c188'; x.lineWidth = 4; x.stroke(); x.strokeStyle = '#fff3d4'; x.lineWidth = 1.2; x.stroke(); x.fillStyle = 'rgba(176,134,80,.75)'; x.beginPath(); x.ellipse(218, 520, 54, 13, 0, 0, 3.1416); x.ellipse(218, 512, 54, 12, 0, 3.1416, 0, true); x.fill();
-  // --- flowers at the foot
-  st(x, 'l1', 66, 474, 70, -.7); st(x, 'l2', 128, 466, 84, .1); st(x, 'l2', 318, 544, 88, .5); st(x, 'l1', 148, 560, 60, 1.9); st(x, 'l2', 480, 546, 74, .2); st(x, 'b1', 178, 544, 76, .6); st(x, 'f3', 92, 520, 124, -.2); st(x, 'f1', 258, 552, 112, .3); st(x, 'b2', 336, 566, 72, .2); st(x, 'rosy', 440, 560, 70, .5); st(x, 'f1', 152, 574, 84, .9); return c;
+// Sharbat medallion: the couple's draped floral arch (source/sharbat-arch.webp), lifted off its white sticker border.
+const ARCH_SRC = 'sharbat-arch.webp';
+async function cutArch() {
+  const im = await load(ARCH_SRC), w = im.width, h = im.height, c = mk(w, h), x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0);
+  const id = x.getImageData(0, 0, w, h), d = id.data, N = w * h, out = new Uint8Array(N), st = [];
+  // the border and backdrop are pure white and its hairline is grey; every petal is cream, so a little warmer
+  const plain = p => { const i = p * 4, r = d[i], g = d[i + 1], b = d[i + 2], lo = Math.min(r, g, b), hi = Math.max(r, g, b); return lo > 214 && hi - lo <= 5 };
+  const add = p => { if (!out[p] && plain(p)) { out[p] = 1; st.push(p) } };
+  for (let X = 0; X < w; X++) { add(X); add(N - 1 - X) } for (let Y = 0; Y < h; Y++) { add(Y * w); add(Y * w + w - 1) } add(Math.round(h * .55) * w + Math.round(w * .48));
+  while (st.length) { const p = st.pop(), X = p % w; if (X) add(p - 1); if (X < w - 1) add(p + 1); if (p >= w) add(p - w); if (p < N - w) add(p + w) }
+  // white gaps closed in by stems and leaves
+  const pure = new Uint8Array(N); for (let p = 0; p < N; p++) { const i = p * 4; if (!out[p] && Math.min(d[i], d[i + 1], d[i + 2]) >= 251 && Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) <= 3) pure[p] = 1 } comps(pure, w, h, 1, l => { if (l.length > 26) l.forEach(p => out[p] = 1) });
+  let keep = new Uint8Array(N); for (let p = 0; p < N; p++) keep[p] = out[p] ? 0 : 1; comps(keep, w, h, 1, l => { if (l.length < 60) l.forEach(p => keep[p] = 0) });
+  // trim the last pale pixel of border, soften the edge and take the white back out of it
+  const soft = new Float32Array(N); for (let Y = 1; Y < h - 1; Y++) for (let X = 1; X < w - 1; X++) { let t = 0; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) t += keep[(Y + a) * w + X + b] * (a && b ? 1 : a || b ? 2 : 4); soft[Y * w + X] = t / 16 }
+  for (let p = 0; p < N; p++) { let a = Math.max(0, Math.min(1, (soft[p] - .42) / .5)); if (!keep[p]) a = 0; const i = p * 4; if (a > 0 && a < 1) { const k = Math.max(a, .45); for (let j = 0; j < 3; j++) d[i + j] = Math.max(0, Math.min(255, (d[i + j] - (1 - k) * 255) / k)) } d[i + 3] = Math.round(a * 255) }
+  x.putImageData(id, 0, 0); return trim(c);
 }
-function sharbatMedallion() {
+async function sharbatMedallion() {
   const b = S.sharbat, k = 2, c = mk(b.width * k, b.height * k), x = c.getContext('2d'), X = 190 * k, Y = 138 * k, r = 103 * k; x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, c.width, c.height);
-  x.save(); x.beginPath(); x.arc(X, Y, r, 0, 7); x.clip(); const d = r * 2 * 640 / 600 * 1.13; x.filter = 'sepia(.16) saturate(.95)'; x.drawImage(sharbatScene(), X - d / 2 - r * .02, Y - d / 2 - r * .05, d, d); x.filter = 'none'; const g = x.createRadialGradient(X, Y, r * .8, X, Y, r); g.addColorStop(0, 'rgba(120,78,36,0)'); g.addColorStop(1, 'rgba(120,78,36,.3)'); x.fillStyle = g; x.fillRect(X - r, Y - r, r * 2, r * 2); x.restore();
+  x.save(); x.beginPath(); x.arc(X, Y, r, 0, 7); x.clip(); const bg = x.createRadialGradient(X, Y - r * .1, r * .1, X, Y, r); bg.addColorStop(0, '#FFF6E4'); bg.addColorStop(.42, '#F3DFC2'); bg.addColorStop(.8, '#DDBF98'); bg.addColorStop(1, '#C9A679'); x.fillStyle = bg; x.fillRect(X - r, Y - r, r * 2, r * 2);
+  const a = await cutArch(), w = r * 2.02, h = w * a.height / a.width, y = Y - h * .505; x.save(); x.filter = 'blur(6px)'; x.fillStyle = 'rgba(110,76,42,.3)'; x.beginPath(); x.ellipse(X, y + h * .96, w * .42, h * .035, 0, 0, 7); x.fill(); x.restore(); x.filter = 'contrast(1.13) saturate(1.12) brightness(.97)'; x.shadowColor = 'rgba(90,58,28,.34)'; x.shadowBlur = 9; x.shadowOffsetY = 4; x.drawImage(a, X - w / 2, y, w, h); x.filter = 'none'; x.shadowColor = 'transparent';
+  const g = x.createRadialGradient(X, Y, r * .82, X, Y, r); g.addColorStop(0, 'rgba(120,78,36,0)'); g.addColorStop(1, 'rgba(120,78,36,.24)'); x.fillStyle = g; x.fillRect(X - r, Y - r, r * 2, r * 2); x.restore();
   const p = new Path2D(); p.arc(X, Y, r + 1, 0, 7); gild(x, p, 4.4, x.createPattern(foil(), 'repeat')); return c;
 }
 // the random seed is restored so the rest of the artwork comes out exactly as before
-prep = (old => async function () { await old(); const keep = seed; seed = 4711; S.sharbat = sharbatMedallion(); seed = keep })(prep);
+prep = (old => async function () { await old(); const keep = seed; seed = 4711; S.sharbat = await sharbatMedallion(); seed = keep })(prep);
