@@ -28,3 +28,5 @@ Use `art-tools/source/wardrobe-guidelines.webp` (22 Nov 2026). The older PNG on 
 
 ## RSVP
 `src/js/rsvp.js` posts to the original Google Apps Script. **The local site is connected to the real sheet**, so a test submission adds a real row. The copy of the script in the old project does not save Arrival Location or any "No" reply.
+
+The form also sends `arrivalTime` and `departureTime` as 24-hour `HH:MM`. The Apps Script ignores them until it is updated to save them.

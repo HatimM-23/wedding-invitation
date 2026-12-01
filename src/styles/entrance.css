@@ -1,5 +1,5 @@
 /* Lanterns and light at the top of the page */
-.dapple{position:absolute;top:-40px;right:0;width:100%;mix-blend-mode:multiply;opacity:.62;pointer-events:none}
+.dapple{position:absolute;top:-40px;right:0;width:100%;mix-blend-mode:multiply;opacity:.18;pointer-events:none}
 .hang{position:absolute;top:-4px;width:30%;z-index:3}
 .hang.l{left:0;transform:scaleX(-1)}.hang.r{right:0}
 .hang img{width:100%;transform-origin:70% 0;animation:sway 7s ease-in-out infinite alternate}

@@ -14,7 +14,7 @@ $('rsvpYes').addEventListener('click',()=>{if(!pending){form.reset();error.hidde
 $('rsvpNo').addEventListener('click',()=>open(retry));
 
 function setPending(on){pending=on;send.disabled=on;send.textContent=on?'Sending response…':'Send response'}
-function complain(input,text){input.setCustomValidity(text);input.reportValidity();input.addEventListener('input',()=>input.setCustomValidity(''),{once:true})}
+function complain(input,text){input.setCustomValidity(text);input.reportValidity()}
 
 function submitToSheet(payload){
   return new Promise((resolve,reject)=>{
@@ -37,16 +37,18 @@ function submitToSheet(payload){
   });
 }
 
+form.addEventListener('input',()=>{for(const i of form.elements)i.setCustomValidity?.('')});
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(pending||!form.reportValidity())return;
-  const place=$('arrivalLocation'),arrive=$('arrivalDate'),leave=$('departureDate'),phone=$('whatsappNumber').value.replace(/\D/g,'');
+  const place=$('arrivalLocation'),arrive=$('arrivalDate'),leave=$('departureDate'),arriveAt=$('arrivalTime'),leaveAt=$('departureTime'),phone=$('whatsappNumber').value.replace(/\D/g,'');
   if(!place.value.trim())return complain(place,'Please enter your arrival location.');
   if(!/^\d{10}$/.test(phone))return complain($('whatsappNumber'),'Enter a valid 10-digit WhatsApp number.');
   if(leave.value<arrive.value)return complain(leave,'Departure date must be on or after the arrival date.');
+  if(leave.value===arrive.value&&leaveAt.value<=arriveAt.value)return complain(leaveAt,'Departure time must be after the arrival time.');
   error.hidden=true;setPending(true);
   try{
-    await submitToSheet({guestName:$('guestName').value.trim(),whatsappNumber:phone,arrivalLocation:place.value.trim(),arrivalDate:arrive.value,departureDate:leave.value,guestCount:$('guestCount').value,transportMode:$('transportMode').value.trim(),website:$('rsvpWebsite').value});
+    await submitToSheet({guestName:$('guestName').value.trim(),whatsappNumber:phone,arrivalLocation:place.value.trim(),arrivalDate:arrive.value,arrivalTime:arriveAt.value,departureDate:leave.value,departureTime:leaveAt.value,guestCount:$('guestCount').value,transportMode:$('transportMode').value.trim(),website:$('rsvpWebsite').value});
     thanks.hidden=false;
     dialog.close();form.reset();
     document.body.style.overflow='hidden';

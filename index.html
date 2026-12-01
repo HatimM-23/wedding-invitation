@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<!-- Pinyon's capital S reads like an L, so only that one letter comes from Great Vibes -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=S&display=swap" rel="stylesheet">
 </head>
 <body>
 <!-- Landing page: carried over from the original site -->
@@ -123,6 +125,14 @@
     <img class="cnr l" src="/art/corner.webp" alt=""><img class="cnr r" src="/art/corner.webp" alt="">
     <img class="seal" src="/art/seal.webp" alt="">
   </section>
+
+  <!-- Footer -->
+  <footer class="foot-note">
+    <img class="rule rv" src="/art/rule.webp" alt="">
+    <p class="foot-title rv">Emergency contact</p>
+    <p class="foot-name rv">Hatim Merchant</p>
+    <a class="foot-call rv" href="tel:+918888257452" aria-label="Call Hatim Merchant on 8888257452">8888257452</a>
+  </footer>
 </main>
 
 <!-- RSVP form: same fields, checks and Google Sheet connection as the original site -->
@@ -138,7 +148,9 @@
     <label>Arrival location<input id="arrivalLocation" name="arrivalLocation" type="text" autocomplete="address-level2" placeholder="City / airport / railway station" maxlength="150" required></label>
     <div class="sheet-grid">
       <label>Arrival date<input id="arrivalDate" name="arrivalDate" type="date" required></label>
+      <label>Arrival time<input id="arrivalTime" name="arrivalTime" type="time" required></label>
       <label>Departure date<input id="departureDate" name="departureDate" type="date" required></label>
+      <label>Departure time<input id="departureTime" name="departureTime" type="time" required></label>
       <label>Number of guests<input id="guestCount" name="guestCount" type="number" inputmode="numeric" min="1" max="30" step="1" placeholder="e.g. 2" required></label>
       <label>Mode of transport<input id="transportMode" name="transportMode" type="text" placeholder="Flight, train, car…" required></label>
     </div>

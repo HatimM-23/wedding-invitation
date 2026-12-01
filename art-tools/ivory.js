@@ -42,10 +42,10 @@ gild = function (x, path, w, fp) { x.save(); x.lineJoin = 'round'; x.shadowColor
 marble = function (x, w, h) { const g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#e9d6c2'); g.addColorStop(.5, '#f6eadb'); g.addColorStop(1, '#e7d2bd'); x.fillStyle = g; x.fillRect(0, 0, w, h); for (let i = 0; i < 70; i++) { x.strokeStyle = `rgba(${rnd() > .5 ? '176,138,106' : '196,160,134'},${rr(.05, .16)})`; x.lineWidth = rr(.6, 3); x.beginPath(); let a = rr(0, w), b = rr(0, h); x.moveTo(a, b); for (let k = 0; k < 7; k++) { a += rr(-50, 50); b += rr(-30, 40); x.lineTo(a, b) } x.stroke() } };
 background2 = async function (W = 780, H = 2400) {
   const c = mk(W, H), x = c.getContext('2d'), id = x.createImageData(W, H), d = id.data, g = await grain(), n1 = noise(W, H, 400, 11), n2 = noise(W, H, 150, 29), n3 = noise(W, H, 48, 53), n4 = noise(W, H, 300, 71), n5 = noise(W, H, 9, 97), n6 = noise(W, H, 3, 131);
-  const A = [226, 203, 180], B = [248, 235, 219], warm = [236, 211, 187], light = [252, 243, 230], mix = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
+  const A = [240, 224, 206], B = [249, 238, 223], warm = [243, 226, 207], light = [252, 244, 232], mix = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
   for (let y = 0; y < H; y++) for (let X = 0; X < W; X++) {
     const v = n1(X, y) * .5 + n2(X, y) * .32 + n3(X, y) * .18; let k = mix(A, B, sstep(.16, .66, v)); const t = n4(X, y) * .7 + n2(X, y) * .3;
-    k = mix(k, warm, sstep(.52, .88, t) * .5); k = mix(k, light, sstep(.4, .1, t) * .55); const s = n3(X, y) * .5 + n5(X, y) * .5, l = g(X, y) * 1.15 + sstep(.72, .86, s) * -8 + sstep(.2, .08, s) * 6 + (n6(X, y) - .5) * 8 + Math.max(0, Math.abs(X / W - .5) * 2 - .55) * -20, i = (y * W + X) * 4;
+    k = mix(k, warm, sstep(.52, .88, t) * .5); k = mix(k, light, sstep(.4, .1, t) * .55); const s = n3(X, y) * .5 + n5(X, y) * .5, l = g(X, y) * .62 + sstep(.72, .86, s) * -4 + sstep(.2, .08, s) * 3 + (n6(X, y) - .5) * 7 + Math.max(0, Math.abs(X / W - .5) * 2 - .55) * -20, i = (y * W + X) * 4;
     d[i] = k[0] + l; d[i + 1] = k[1] + l * 1.02; d[i + 2] = k[2] + l * 1.05; d[i + 3] = 255;
   }
   x.putImageData(id, 0, 0); return c;

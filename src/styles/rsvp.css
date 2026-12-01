@@ -19,7 +19,7 @@
 .sheet input::placeholder{color:#8B7560;opacity:1}
 .sheet input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .sheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
-.sheet-grid input[type=date]{padding-inline:10px}
+.sheet-grid input[type=date],.sheet-grid input[type=time]{padding-inline:10px}
 .sheet .pill{max-width:none;margin-top:20px}
 .sheet-error{margin-top:14px;color:#8C2F22;font-size:16px;line-height:1.35}
 .honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;opacity:0}
