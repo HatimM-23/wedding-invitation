@@ -37,9 +37,10 @@ async function open(){
   if(run){if(run.anims&&performance.now()-run.began>800)run.anims.forEach(a=>{try{a.finish()}catch{}});return}
   run={};
   landing.classList.add('is-waiting');
-  await loaded;
+  const complete=await Promise.race([layers,wait(5000).then(()=>false)]);
   landing.classList.remove('is-waiting');
-  if(still){document.body.classList.add('opened');dispatchEvent(new Event('invite:open'));return done()}
+  if(still){dispatchEvent(new Event('invite:open'));return done()}
+  if(!complete)return fadeIn();
   const s=fit(),W=landing.clientWidth,h=landing.clientHeight;
   document.body.classList.add('playing');
   const w=page.offsetWidth,N=141,F=Array.from({length:N},(_,i)=>frame(i/(N-1)*T.end,s,W,w,h)),o={duration:T.end,fill:'both',easing:'linear'};
@@ -62,12 +63,23 @@ async function open(){
   await run.anims[0].finished;clearTimeout(timer);tell();done();
 }
 function done(){
-  document.body.classList.remove('playing');document.body.classList.add('opened');
+  document.body.classList.remove('playing','fading');document.body.classList.add('opened');
   landing.hidden=true;run?.anims?.forEach(a=>a.cancel());scrollTo(0,0);run=null;
 }
-// Everything the opening needs is loaded first, for 6 seconds at most; a tap before then is remembered.
-const ready=src=>{const i=new Image();i.src=src;return i.decode().catch(()=>{})},base=import.meta.env.BASE_URL;
-const loaded=Promise.race([Promise.all([...[...landing.querySelectorAll('img'),...page.querySelectorAll('.hang img,.card img')].map(i=>i.decode().catch(()=>{})),...['paper','arch-col'].map(n=>ready(`${base}art/${n}.webp`))]),wait(6000)]);
+// If any layer is missing (a very slow connection, or a picture that failed), the envelope would open broken:
+// the page fades in over it instead.
+async function fadeIn(){
+  document.body.classList.add('fading');
+  dispatchEvent(new Event('invite:open'));
+  run.began=performance.now();
+  run.anims=[page.animate([{opacity:0},{opacity:1}],{duration:1100,easing:'ease-in-out'})];
+  await run.anims[0].finished.catch(()=>{});
+  done();
+}
+// true once every picture the opening cannot do without is ready to draw, false if one of them failed
+const usable=i=>i.decode().catch(()=>{if(!(i.complete&&i.naturalWidth))throw new Error(i.src)});
+const other=n=>{const i=new Image();i.src=`${import.meta.env.BASE_URL}art/${n}.webp`;return i};
+const layers=Promise.all([...landing.querySelectorAll('img'),...page.querySelectorAll('.hang img'),other('paper'),other('arch-col')].map(usable)).then(()=>true,()=>false);
 wait(1000).then(()=>{tap.disabled=false});
 tap.addEventListener('click',open);
 // used when a guest presses Back after the RSVP thank-you

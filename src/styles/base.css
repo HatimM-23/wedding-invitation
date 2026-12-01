@@ -5,6 +5,6 @@
 html,body{margin:0;background:#EAD9C6;color:var(--brown);font-family:var(--serif);font-weight:600;font-variant-numeric:lining-nums}
 p,h1,h2,h3{margin:0;font-weight:600}
 img{display:block}
-.page{width:var(--w);margin:0 auto;padding:128px 0 0;overflow:clip;position:relative;background:url(/art/paper.webp) 0 0/100% auto repeat-y}
+.page{width:var(--w);margin:0 auto;padding:128px 0 0;overflow:clip;position:relative;background:#F3E9DC url(/art/paper.webp) 0 0/100% auto repeat-y}
 .rv{opacity:0;transform:translateY(14px);transition:opacity 1.4s var(--ease),transform 1.4s var(--ease)}
 .rv.in{opacity:1;transform:none}
