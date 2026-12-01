@@ -1,0 +1,33 @@
+/* RSVP: the arch again, curved buttons, the form sheet and the thank-you screen */
+.rsvp .ask{font-family:var(--script);font-weight:400;font-size:min(52px,13vw);line-height:1.12;color:var(--ink);margin-top:14px}
+.pill{display:block;width:100%;max-width:250px;min-height:56px;margin:16px auto 0;padding:10px 24px 13px;border-radius:999px;font:700 21px/1.2 var(--serif);letter-spacing:.03em;color:var(--ink);background:linear-gradient(#FFFAF2,#F3E5D3);border:1.5px solid var(--gold);box-shadow:inset 0 0 0 3px #FBF4E9,inset 0 0 0 4px rgba(176,134,80,.5),0 4px 12px rgba(84,56,30,.22);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rule+.pill{margin-top:24px}
+.pill.solid{color:#FFF8EC;background:linear-gradient(#8F6636,#6F4B23);border-color:#6F4B23;box-shadow:inset 0 0 0 3px #7D5729,inset 0 0 0 4px rgba(240,216,174,.7),0 5px 14px rgba(84,56,30,.35)}
+.pill:active{scale:.98}
+.pill:focus-visible,.sheet-x:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pill:disabled{opacity:.7;cursor:wait}
+.sheet{width:min(94vw,430px);max-height:min(90svh,860px);margin:auto;padding:26px 24px 28px;overflow:auto;overscroll-behavior:contain;color:var(--brown);font-family:var(--serif);font-weight:600;text-align:center;background:radial-gradient(120% 60% at 50% 0,#FFFBF4,#F3E6D6);border:1.5px solid var(--gold);border-radius:28px;box-shadow:inset 0 0 0 5px #FBF4E9,inset 0 0 0 6px rgba(176,134,80,.5),0 24px 60px rgba(60,38,18,.4)}
+.sheet::backdrop{background:rgba(74,53,36,.42);backdrop-filter:blur(5px)}
+.sheet[open]{animation:sheet-in .5s var(--ease)}
+@keyframes sheet-in{from{opacity:0;transform:translateY(14px)}}
+.sheet-x{position:absolute;top:14px;right:16px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);font:400 30px/1 var(--serif);cursor:pointer}
+.sheet-eyebrow{margin-top:8px;font-size:16px;font-style:italic;color:var(--goldtext)}
+.sheet h2,.thanks h2{font-family:var(--script);font-weight:400;font-size:44px;line-height:1.1;color:var(--ink);margin-top:4px}
+.sheet-intro{margin:6px auto 12px;max-width:270px;font-size:17px;line-height:1.35}
+.sheet label{display:block;margin-top:10px;text-align:left;font-size:16px;color:var(--goldtext)}
+.sheet input:not(.honeypot){display:block;width:100%;min-width:0;min-height:50px;margin-top:3px;padding:10px 16px;border:1px solid rgba(176,134,80,.75);border-radius:16px;background:#FFFDF9;color:var(--brown);font:600 17px var(--serif);font-variant-numeric:lining-nums;-webkit-appearance:none;appearance:none}
+.sheet input::placeholder{color:#8B7560;opacity:1}
+.sheet input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.sheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.sheet-grid input[type=date]{padding-inline:10px}
+.sheet .pill{max-width:none;margin-top:20px}
+.sheet-error{margin-top:14px;color:#8C2F22;font-size:16px;line-height:1.35}
+.honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;opacity:0}
+.rsvp-frame{position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none}
+.sheet.small{padding-block:40px 44px}.sheet.small h2{font-size:56px}.xx{margin-top:8px;font-size:34px;letter-spacing:.2em;color:var(--goldtext)}
+.thanks{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:28px 24px;overflow:auto;text-align:center;background:#E9D8C6 url(/art/paper.webp) 50% 0/min(100%,780px) auto;animation:sheet-in .7s var(--ease);outline:0}
+.thanks[hidden]{display:none}
+.thanks>div{max-width:350px}.thanks-seal{width:92px;margin:0 auto 8px;filter:drop-shadow(0 5px 8px rgba(84,56,30,.4))}
+.thanks p{font-size:20px}.thanks .sheet-eyebrow{font-size:18px}
+.thanks p.thanks-sign{font-family:var(--script);font-weight:400;font-size:38px;color:var(--ink);margin-top:14px}
+@media (max-width:350px){.sheet-grid{grid-template-columns:1fr}}

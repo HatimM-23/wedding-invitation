@@ -1,0 +1,26 @@
+/* Wardrobe: five ivory brocade cards that settle on top of one another, one look at a time */
+.wardrobe{position:relative;padding:10px 0 110px;text-align:center}
+.wardrobe h2.t{font-family:var(--script);font-weight:400;font-size:min(50px,12.6vw);color:var(--ink);line-height:1.1}
+.deck{width:calc(var(--w) - 28px);margin:52px auto 0}
+.look{position:sticky;top:min(26px,calc(100svh - var(--h,640px) - 8px));margin-bottom:clamp(110px,20svh,180px)}
+.look:last-child{margin-bottom:0}
+.look-in{position:relative;padding:20px 14px 30px;color:var(--brown);transform-origin:50% 0;transform:scale(calc(1 - .055*var(--over,0)));will-change:transform}
+.look-in::before{content:'';position:absolute;inset:34px 14px 26px;box-shadow:0 20px 26px rgba(84,56,30,.42)}
+.look-bg,.look-shade{position:absolute;inset:0;border-radius:26px;overflow:hidden}
+.look-bg{background:radial-gradient(120% 70% at 50% 28%,var(--c),var(--c2))}
+.look-bg::after{content:'';position:absolute;inset:0;background:url(/art/brocade.webp) 50% 12px/74px auto;opacity:.13}
+.look-frame{position:absolute;inset:-4px;border:36px solid transparent;border-image:url(/art/card-frame.webp) 108 stretch;pointer-events:none}
+.look-shade{background:#5a4028;opacity:calc(.34*var(--over,0));pointer-events:none;z-index:4}
+.look-no{position:absolute;left:50%;top:-24px;width:48px;height:48px;margin-left:-24px;z-index:3;display:grid;place-items:center;background:url(/art/badge.webp) 50%/contain no-repeat;color:var(--ink);font-size:17px;font-weight:700;letter-spacing:.04em}
+.look-stage{position:relative;width:100%;height:auto;aspect-ratio:720/590}
+.look h3{position:relative;font-family:var(--script);font-weight:400;font-size:min(40px,10.2vw);line-height:1.15;margin-top:2px;color:var(--ink)}
+.look .att{position:relative;font-style:italic;font-weight:600;font-size:19px;color:var(--goldtext);margin-top:3px}
+.sw{position:relative;display:flex;justify-content:center;gap:10px;margin-top:10px}
+.sw i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),transparent 46%),var(--s);box-shadow:0 0 0 1.5px var(--gold),0 2px 5px rgba(84,56,30,.35)}
+.wear{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:14px 8px 0}
+.wear p{padding:0 10px;font-size:16.5px;line-height:1.28;text-wrap:balance}
+.wear p+p{border-left:1px solid rgba(176,134,80,.5)}
+.wear b{display:block;font-weight:700;font-size:17.5px;letter-spacing:.06em;color:var(--goldtext);margin-bottom:2px}
+.nb{white-space:nowrap}
+.stage{position:relative}
+.look-for{position:absolute;left:50%;bottom:calc(6.8% - 17px);translate:-50% 0;padding:3px 22px 6px;border-radius:999px;white-space:nowrap;font-size:19px;font-weight:700;line-height:1.2;letter-spacing:.04em;color:var(--ink);background:linear-gradient(#FFFAF2,#F3E5D3);border:1.5px solid var(--gold);box-shadow:inset 0 0 0 2.5px #FBF4E9,inset 0 0 0 3.5px rgba(176,134,80,.5),0 3px 8px rgba(84,56,30,.25)}

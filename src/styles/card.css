@@ -1,0 +1,23 @@
+/* Invitation card: arch, names, date, corner flowers, seal */
+.card{position:relative;width:var(--aw);margin:0 auto;padding:calc(var(--aw)*.345) 56px calc(var(--aw)*.4);text-align:center}
+.arch{position:absolute;inset:0;pointer-events:none;-webkit-mask:linear-gradient(to top,#000 calc(var(--p)*1%),transparent calc(var(--p)*1% + 24%));mask:linear-gradient(to top,#000 calc(var(--p)*1%),transparent calc(var(--p)*1% + 24%));transition:--p 3.2s var(--ease)}
+@property --p{syntax:'<number>';inherits:true;initial-value:-24}
+.arch{--p:-24}.arch.in{--p:100}
+.arch .head{position:absolute;top:0;left:0;width:100%;height:var(--hh)}
+.arch .col,.arch .fillc{position:absolute;top:var(--hh);bottom:0}
+.arch .col{width:12.613%;background:url(/art/arch-col.webp) 0 0/100% auto repeat-y}
+.arch .col.l{left:0}.arch .col.r{right:0;transform:scaleX(-1)}
+.arch .fillc{left:11.3%;right:11.3%;background:rgba(255,249,240,.6)}
+.arch .foot{position:absolute;left:0;bottom:-16px;width:100%}
+.body{position:relative}
+.bism{font-family:'Amiri','Traditional Arabic',serif;font-size:23px;font-weight:400;color:var(--goldtext);line-height:1.8;direction:rtl}
+.lead{font-size:17.5px;line-height:1.45;margin-top:12px;text-wrap:balance}
+.name{font-family:var(--script);font-weight:400;font-size:min(58px,15vw);line-height:1.08;color:var(--ink);margin-top:18px}
+.amp{font-size:30px;font-style:italic;font-weight:500;color:#A47B45;line-height:1;margin:8px 0 -10px}
+.rule{width:190px;margin:14px auto 0}
+.date{font-size:27px;font-weight:700;letter-spacing:.1em;color:var(--ink);margin-top:8px;line-height:1.2;font-variant-numeric:lining-nums}
+.cnr{position:absolute;bottom:-64px;width:47%;z-index:2;opacity:0;transition:opacity 1.8s ease,transform 2.2s var(--ease)}
+.cnr.l{left:-18px;transform:translateY(16px)}.cnr.r{right:-18px;transform:scaleX(-1) translateY(16px)}
+.cnr.in{opacity:1}.cnr.l.in{transform:none}.cnr.r.in{transform:scaleX(-1)}
+.seal{position:absolute;left:50%;bottom:-42px;width:78px;margin-left:-39px;z-index:3;filter:drop-shadow(0 4px 6px rgba(60,20,10,.4));opacity:0;scale:1.18;transition:opacity 1s ease .5s,scale 1.2s var(--ease) .5s}
+.seal.in{opacity:1;scale:1}

@@ -1,0 +1,11 @@
+/* A Note from Us: an ivory letter with smooth corners */
+.note{padding:6px 14px 150px;text-align:center}
+.note-card{position:relative;padding:70px 38px 70px}
+.note-bg{position:absolute;inset:0;border-radius:26px;background:radial-gradient(110% 80% at 50% 30%,#FFFAF2,#F1E3D1);box-shadow:0 14px 30px rgba(84,56,30,.25)}
+.note-frame{position:absolute;inset:-4px;border:36px solid transparent;border-image:url(/art/card-frame.webp) 108 stretch;pointer-events:none}
+.note-card h2{position:relative;font-family:var(--script);font-weight:400;font-size:min(44px,11vw);line-height:1.1;color:var(--ink)}
+.note-card .rule{position:relative}
+.note-card p{position:relative;margin-top:14px;font-size:19px;line-height:1.45;text-wrap:balance}
+.note-bloom{position:absolute;width:25%;pointer-events:none}
+.note-bloom.a{right:-16px;top:-56px;transform:rotate(180deg)}
+.note-bloom.b{left:-16px;bottom:-44px}

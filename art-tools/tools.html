@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>art tools</title>
+<style>body{margin:0;background:#e9d9c6}#view{display:block}</style><canvas id="view"></canvas>
+<script>
+const cache={};
+const load=n=>cache[n]||(cache[n]=new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src='/src/'+n}));
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const show=(c,bg)=>{const v=document.getElementById('view');v.width=c.width;v.height=c.height;const x=v.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,v.width,v.height)}x.drawImage(c,0,0)};
+async function peek(n,x,y,w,h,s=1){const i=await load(n),c=mk(w*s,h*s);c.getContext('2d').drawImage(i,x,y,w,h,0,0,w*s,h*s);show(c)}
+const save=(c,n,q=.9)=>new Promise(r=>c.toBlob(async b=>{const t=await fetch('/save/'+n,{method:'POST',body:b});r(n+' '+await t.text()+' '+c.width+'x'+c.height)},'image/webp',q));
+</script><script src="/matte.js"></script>
+<script src="/paint.js"></script>
+<script src="/wardrobe.js"></script>
+<script src="/ivory.js"></script>

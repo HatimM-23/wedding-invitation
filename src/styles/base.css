@@ -1,0 +1,10 @@
+/* Shared colours, fonts, paper background and the fade-in used everywhere */
+:root{--goldtext:#6E4A1E;--brown:#4A3524;--ink:#6B4820;--gold:#B08650;--ivory:#FBF4E9;--w:min(100vw,430px);--aw:calc(var(--w) - 20px);--hh:calc(var(--aw)*.6847);--hh:round(nearest,calc(var(--aw)*.6847),1px);
+--serif:'Cormorant Garamond','Garamond',Georgia,serif;--script:'Pinyon Script','Edwardian Script ITC','Palace Script MT',cursive;--ease:cubic-bezier(.22,.72,.2,1)}
+*{box-sizing:border-box}
+html,body{margin:0;background:#EAD9C6;color:var(--brown);font-family:var(--serif);font-weight:600;font-variant-numeric:lining-nums}
+p,h1,h2,h3{margin:0;font-weight:600}
+img{display:block}
+.page{width:var(--w);margin:0 auto;padding:128px 0 112px;overflow:clip;position:relative;background:url(/art/paper.webp) 0 0/100% auto repeat-y}
+.rv{opacity:0;transform:translateY(14px);transition:opacity 1.4s var(--ease),transform 1.4s var(--ease)}
+.rv.in{opacity:1;transform:none}
