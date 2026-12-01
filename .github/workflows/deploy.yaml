@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -45,6 +46,12 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
+
+      # Keeps the raw source from being published over the built site.
+      - name: Wait for the branch publish
+        run: node .github/scripts/wait-for-branch-publish.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Deploy website
         id: deployment
