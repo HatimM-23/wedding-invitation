@@ -12,7 +12,7 @@ On this computer PowerShell blocks `npm`, so use `npm.cmd`:
 - `src/styles/` — one stylesheet per section (`base`, `landing`, `entrance`, `card`, `events`, `wardrobe`, `note`, `rsvp`); `reduced-motion` loads last.
 - `src/js/reveal.js` — scroll fades. Add class `rv` to anything that should fade in.
 - `src/js/timeline.js` — the gold thread and travelling blossom.
-- `src/js/landing.js` — opens the invitation. `src/js/wardrobe.js` — the settling wardrobe cards.
+- `src/js/landing.js` — the envelope opening; its timings are in `T` near the top. `src/js/wardrobe.js` — the settling wardrobe cards.
 - `public/art/` — pictures used on the site.
 - `art-tools/` — generates `public/art/` from `art-tools/source/`. Not part of the published site.
 
@@ -22,6 +22,9 @@ On this computer PowerShell blocks `npm`, so use `npm.cmd`:
 
 ## Wardrobe source
 Use `art-tools/source/wardrobe-guidelines.webp` (22 Nov 2026). The older PNG on the original site still mentions and shows sarees, which were removed.
+
+## Envelope
+The opening uses four layers cut from the landing photo by `art-tools/envelope.js` (`buildEnvelope()`). If `landing-background` changes, rebuild them and re-measure `E` in `src/js/landing.js`.
 
 ## Colours
 `art-tools/ivory.js` recolours everything to the landing page's palette. Remove it from `art-tools/tools.html` and run `buildAll`'s two halves (`build()`, `buildWardrobe()`) for the earlier burgundy version.

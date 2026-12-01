@@ -21,12 +21,13 @@
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.8c-4.6-5-7-8.6-7-12a7 7 0 0 1 14 0c0 3.4-2.4 7-7 12z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="9.7" r="2.7" fill="currentColor"/></symbol>
 </defs></svg>
 
-<!-- Landing page: carried over from the original site -->
+<!-- Landing page: the envelope. Layers: photo, then (while opening) table and lined flap, the page itself, pocket and closed flap -->
 <section class="landing" id="landing" aria-label="Wedding invitation opening">
   <img class="scene-image" id="sceneImage" src="/art/landing-background.webp" fetchpriority="high" decoding="async" alt="" draggable="false">
-  <div class="scene-tone" aria-hidden="true"></div>
-  <div class="landing-copy"><p class="invitation-kicker reveal-line">You have received a<br>wedding invitation</p></div>
-  <p class="open-prompt" aria-hidden="true"><span></span><b>Click to open</b><span></span><i></i></p>
+  <div class="env-stage" data-layer="back"><img class="plate" src="/art/env-plate.webp" fetchpriority="low" decoding="async" alt=""><img class="flap-back" src="/art/env-back.webp" fetchpriority="low" decoding="async" alt=""></div>
+  <div class="env-stage" data-layer="front"><img class="lower" src="/art/env-lower.webp" fetchpriority="low" decoding="async" alt=""><img class="flap-front" src="/art/env-front.webp" fetchpriority="low" decoding="async" alt=""></div>
+  <div class="scene-tone" aria-hidden="true"></div><i class="edge top"></i><i class="edge bottom"></i>
+  <p class="open-prompt" aria-hidden="true"><span></span><b>Click to open</b><span></span></p>
   <button class="open-target" id="openTarget" type="button" disabled aria-label="Open the wedding invitation from Murtuza and Zahabiya"></button>
 </section>
 

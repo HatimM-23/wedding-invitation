@@ -1,27 +1,39 @@
-/* Landing page, carried over from the original site. Only the "Click to open" prompt was changed. */
-.landing{--ivory:#F6F0E5;--l-gold:#B49352;position:fixed;inset:0;z-index:50;min-height:100svh;overflow:hidden;isolation:isolate;background:var(--ivory);font-family:Georgia,'Times New Roman',serif;transition:opacity 1.6s var(--ease),transform 1.9s var(--ease)}
-.landing.is-opening{opacity:0;transform:scale(1.06);pointer-events:none}
-.landing.is-waiting .open-prompt b{opacity:.55;transition:opacity .3s}
+/* Landing page: the envelope and its opening.
+   The landing makes no stacking layer of its own, so while it opens the real page can sit between its layers:
+   table and lined flap (1) < the page (2) < pocket and the table in front (3). */
+html{scrollbar-gutter:stable}
+html:has(body:not(.opened)){background:#F6F0E5}
+.landing{position:absolute;inset:0 0 auto;height:100svh;overflow:hidden;background:#F6F0E5}
 .landing[hidden]{display:none}
 body:not(.opened) .page{display:none}
-.scene-image{position:absolute;z-index:1;top:0;left:50%;width:min(100%,430px);height:100%;object-fit:contain;object-position:center;transform:translateX(-50%);opacity:0;animation:scene-fade 1400ms ease 100ms forwards;user-select:none;pointer-events:none}
-.scene-tone{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(246,240,229,.24),transparent 35%,rgba(56,43,39,.05))}
-/* soft ivory edges: these sat above the prompt on the old site and hid it, so they now sit behind it */
-.landing::before,.landing::after{content:'';position:absolute;left:0;right:0;z-index:2;height:58px;pointer-events:none;background:linear-gradient(to bottom,var(--ivory) 0,var(--ivory) 18px,rgba(246,240,229,.96) 27px,rgba(246,240,229,.72) 39px,rgba(246,240,229,0) 58px)}
-.landing::before{top:0}.landing::after{bottom:0;transform:scaleY(-1)}
-.landing-copy{position:absolute;z-index:3;top:clamp(60px,10vh,180px);left:50%;width:min(92%,394px);transform:translateX(-50%);text-align:center}
-.invitation-kicker{position:relative;top:60px;max-width:340px;margin:0 auto;font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.8;letter-spacing:.12em;font-weight:600;text-transform:uppercase;color:#553b25;text-wrap:balance}
-.reveal-line{clip-path:inset(0 100% 0 0);animation:text-reveal 1450ms cubic-bezier(.22,.72,.2,1) 700ms forwards}
-.open-prompt{position:absolute;z-index:4;left:50%;bottom:max(44px,calc(env(safe-area-inset-bottom) + 34px));display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;margin:0;color:#541D2B;font:700 .88rem Georgia,'Times New Roman',serif;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 0 10px #FBF4E6,0 0 4px #FBF4E6;opacity:0;transform:translateX(-50%) translateY(8px);animation:prompt-appear 600ms ease 1750ms forwards}
+.scene-image{position:absolute;z-index:0;top:0;left:50%;width:min(100%,430px);height:100%;object-fit:contain;object-position:center;transform:translateX(-50%);opacity:0;animation:scene-fade 1400ms ease 100ms forwards;user-select:none;pointer-events:none}
+.scene-tone{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,rgba(246,240,229,.24),transparent 35%,rgba(56,43,39,.05))}
+.edge{position:absolute;left:0;right:0;z-index:4;height:58px;pointer-events:none;background:linear-gradient(to bottom,#F6F0E5 0,#F6F0E5 18px,rgba(246,240,229,.96) 27px,rgba(246,240,229,.72) 39px,rgba(246,240,229,0) 58px)}
+.edge.top{top:0}.edge.bottom{bottom:0;transform:scaleY(-1)}
+.open-prompt{position:absolute;z-index:6;left:50%;bottom:max(34px,calc(env(safe-area-inset-bottom) + 26px));display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;margin:0;color:#541D2B;font:700 .88rem Georgia,'Times New Roman',serif;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 0 10px #FBF4E6,0 0 4px #FBF4E6;opacity:0;transform:translateX(-50%) translateY(8px);animation:prompt-appear 600ms ease 1100ms forwards}
 .open-prompt span{width:clamp(20px,7vw,44px);height:1px;background:#8F6E2E}
-.open-prompt i{position:absolute;top:21px;left:50%;width:9px;height:9px;margin-left:-4.5px;border:solid #8F6E2E;border-width:0 1.5px 1.5px 0;rotate:45deg;animation:nudge 1.8s ease-in-out 2.4s infinite}
-.open-target{position:absolute;z-index:5;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.landing.is-waiting .open-prompt b{opacity:.55;transition:opacity .3s}
+.open-target{position:absolute;z-index:7;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .open-target:disabled{pointer-events:none}
-.open-target:focus-visible{outline:2px solid var(--l-gold);outline-offset:-8px}
+.open-target:focus-visible{outline:2px solid #B49352;outline-offset:-8px}
 @keyframes scene-fade{from{opacity:0;transform:translateX(-50%) scale(1.015)}to{opacity:1;transform:translateX(-50%) scale(1)}}
-@keyframes text-reveal{to{clip-path:inset(0 0 0 0)}}
 @keyframes prompt-appear{to{opacity:1;transform:translateX(-50%) translateY(0)}}
-@keyframes nudge{50%{translate:0 4px}}
-@media (min-aspect-ratio:4/5){.invitation-kicker{max-width:680px;font-size:clamp(1rem,1.5vw,1.2rem)}}
-@media (max-width:700px){.landing-copy{top:clamp(80px,12vh,250px)}.invitation-kicker{max-width:360px;font-size:clamp(.85rem,3.4vw,1rem);line-height:1.65;letter-spacing:.1em}}
-@media (max-width:430px){.scene-image{width:100%;object-fit:cover}.landing-copy{width:92%}}
+@media (max-width:430px){.scene-image{width:100%;object-fit:cover}}
+
+/* the layers of the opening envelope, drawn at the photo's own size and scaled to match it */
+.env-stage{position:absolute;left:0;top:0;width:941px;height:1672px;transform-origin:0 0;visibility:hidden;pointer-events:none;perspective:1500px;perspective-origin:470px 600px;will-change:transform,opacity}
+.env-stage img{position:absolute;left:0;top:0;width:941px;height:1672px;max-width:none}
+.env-stage[data-layer=back]{z-index:1}.env-stage[data-layer=front]{z-index:3}
+.plate{-webkit-mask:linear-gradient(transparent,#000 130px);mask:linear-gradient(transparent,#000 130px)}
+.flap-front,.flap-back{transform-origin:95px 668px;will-change:transform,opacity}
+.flap-back{opacity:0}
+body.playing{overflow:hidden;min-height:100svh}
+body.playing .env-stage{visibility:visible}
+body.playing .open-prompt{opacity:0!important;transition:opacity .5s ease;animation:none;transform:translateX(-50%)}
+body.playing .edge,body.playing .scene-tone{opacity:0;transition:opacity 1s ease .3s}
+body.playing .page{display:block!important;position:fixed;z-index:2;left:0;top:0;margin:0;height:100svh;overflow:hidden;transform-origin:0 0;will-change:transform;box-shadow:0 5px 22px rgba(60,36,16,.4),0 0 0 1px rgba(150,110,70,.14)}
+/* wider screens: the photo is a column, so its sides melt away while the camera turns */
+@media (min-width:431px){
+.plate{-webkit-mask:linear-gradient(transparent,#000 130px),linear-gradient(90deg,transparent,#000 120px calc(100% - 120px),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 130px),linear-gradient(90deg,transparent,#000 120px calc(100% - 120px),transparent);mask-composite:intersect}
+.lower{-webkit-mask:linear-gradient(90deg,transparent,#000 120px calc(100% - 120px),transparent);mask:linear-gradient(90deg,transparent,#000 120px calc(100% - 120px),transparent)}
+}

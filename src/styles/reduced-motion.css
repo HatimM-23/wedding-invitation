@@ -1,2 +1,2 @@
 /* Guests who turn animations off; keep this file loaded last */
-@media (prefers-reduced-motion:reduce){.rv,.cnr,.seal,.arch{transition:none!important;opacity:1!important;transform:none;scale:1}.arch{--p:100}.cnr.r{transform:scaleX(-1)!important}.hang img,.petal,.open-prompt i{animation:none}.landing{transition-duration:.01ms}}
+@media (prefers-reduced-motion:reduce){.rv,.cnr,.seal,.arch{transition:none!important;opacity:1!important;transform:none;scale:1}.arch{--p:100}.cnr.r{transform:scaleX(-1)!important}.hang img,.petal{animation:none}}
