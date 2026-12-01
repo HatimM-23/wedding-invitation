@@ -45,7 +45,7 @@ form.addEventListener('invalid',()=>{if(error.hidden)say('Please check that ever
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(pending||!form.reportValidity())return;
-  const place=$('arrivalLocation'),arrive=$('arrivalDate'),leave=$('departureDate'),arriveAt=$('arrivalTime'),leaveAt=$('departureTime'),phone=$('whatsappNumber').value.replace(/\D/g,'');
+  const arrive=$('arrivalDate'),leave=$('departureDate'),arriveAt=$('arrivalTime'),leaveAt=$('departureTime'),phone=$('whatsappNumber').value.replace(/\D/g,'');
   // spaces alone do not count as an answer
   const blank=fields.find(i=>!i.value.trim());
   if(blank)return complain(blank,'Please fill in this field.');
@@ -54,7 +54,10 @@ form.addEventListener('submit',async e=>{
   if(leave.value===arrive.value&&leaveAt.value<=arriveAt.value)return complain(leaveAt,'Departure time must be after the arrival time.');
   error.hidden=true;setPending(true);
   try{
-    await submitToSheet({guestName:$('guestName').value.trim(),whatsappNumber:phone,arrivalLocation:place.value.trim(),arrivalDate:arrive.value,arrivalTime:arriveAt.value,departureDate:leave.value,departureTime:leaveAt.value,guestCount:$('guestCount').value,transportMode:$('transportMode').value.trim(),website:$('rsvpWebsite').value});
+    // arrivalLocation is the Apps Script's name for the arrival city
+    await submitToSheet({guestName:$('guestName').value.trim(),whatsappNumber:phone,
+      arrivalLocation:$('arrivalCity').value.trim(),arrivalDate:arrive.value,arrivalTime:arriveAt.value,
+      departureCity:$('departureCity').value.trim(),departureDate:leave.value,departureTime:leaveAt.value,guestCount:$('guestCount').value,transportMode:$('transportMode').value.trim(),website:$('rsvpWebsite').value});
     thanks.hidden=false;
     dialog.close();form.reset();
     document.body.style.overflow='hidden';

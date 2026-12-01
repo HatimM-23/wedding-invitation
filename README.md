@@ -32,4 +32,4 @@ The opening uses four layers cut from the landing photo by `art-tools/envelope.j
 ## RSVP
 `src/js/rsvp.js` posts to the original Google Apps Script. **The local site is connected to the real sheet**, so a test submission adds a real row. The copy of the script in the old project does not save Arrival Location or any "No" reply.
 
-The form also sends `arrivalTime` and `departureTime` as 24-hour `HH:MM`. The Apps Script ignores them until it is updated to save them.
+The arrival city is sent as `arrivalLocation`, the name the Apps Script has always required. The form also sends `departureCity`, and `arrivalTime` and `departureTime` as 24-hour `HH:MM`. The Apps Script ignores those three until it is updated to save them.

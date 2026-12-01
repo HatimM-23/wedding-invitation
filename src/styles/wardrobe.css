@@ -15,8 +15,6 @@
 .look-stage{position:relative;width:100%;height:auto;aspect-ratio:720/590}
 .look h3{position:relative;font-family:var(--script);font-weight:400;font-size:min(40px,10.2vw);line-height:1.15;margin-top:2px;color:var(--ink)}
 .look .att{position:relative;font-style:italic;font-weight:600;font-size:19px;color:var(--goldtext);margin-top:3px}
-.sw{position:relative;display:flex;justify-content:center;gap:10px;margin-top:10px}
-.sw i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),transparent 46%),var(--s);box-shadow:0 0 0 1.5px var(--gold),0 2px 5px rgba(84,56,30,.35)}
 .wear{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:14px 8px 0}
 .wear p{padding:0 10px;font-size:16.5px;line-height:1.28;text-wrap:balance}
 .wear p+p{border-left:1px solid rgba(176,134,80,.5)}

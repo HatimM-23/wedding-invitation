@@ -16,6 +16,7 @@
 .amp{font-size:30px;font-style:italic;font-weight:500;color:#A47B45;line-height:1;margin:8px 0 -10px}
 .rule{width:190px;margin:14px auto 0}
 .date{font-size:27px;font-weight:700;letter-spacing:.1em;color:var(--ink);margin-top:8px;line-height:1.2;font-variant-numeric:lining-nums}
+.date span{display:block;font-size:22px;font-style:italic;font-weight:500;letter-spacing:.02em;line-height:1;color:#A47B45;margin:1px 0 5px}
 .cnr{position:absolute;bottom:-64px;width:47%;z-index:2;opacity:0;transition:opacity 1.8s ease,transform 2.2s var(--ease)}
 .cnr.l{left:-18px;transform:translateY(16px)}.cnr.r{right:-18px;transform:scaleX(-1) translateY(16px)}
 .cnr.in{opacity:1}.cnr.l.in{transform:none}.cnr.r.in{transform:scaleX(-1)}

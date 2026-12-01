@@ -20,6 +20,11 @@
 .sheet input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .sheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
 .sheet-grid input[type=date],.sheet-grid input[type=time]{padding-inline:10px}
+.sheet-part{margin-top:22px}
+.sheet-part h3{display:flex;align-items:center;gap:12px;font-size:19px;font-style:italic;font-weight:700;line-height:1.2;color:var(--ink)}
+.sheet-part h3::before,.sheet-part h3::after{content:'';flex:1;height:1px;background:rgba(176,134,80,.6)}
+.sheet-part h3+label{margin-top:6px}
+.sheet-last{margin-top:18px;padding-top:8px;border-top:1px solid rgba(176,134,80,.6)}
 .sheet .pill{max-width:none;margin-top:20px}
 .sheet-required{margin:-6px 0 4px;font-size:15px;font-style:italic;color:var(--goldtext)}
 .sheet input:user-invalid{border-color:#8C2F22;background:#FFF8F4}
