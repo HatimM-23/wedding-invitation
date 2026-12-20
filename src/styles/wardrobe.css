@@ -1,9 +1,11 @@
 /* Wardrobe: five ivory brocade cards that settle on top of one another, one look at a time */
 .wardrobe{position:relative;padding:10px 0 110px;text-align:center}
 .wardrobe h2.t{font-family:var(--script);font-weight:400;font-size:min(50px,12.6vw);color:var(--ink);line-height:1.1}
-.deck{width:calc(var(--w) - 28px);margin:52px auto 0}
+.deck{width:calc(var(--w) - 28px);margin:52px auto 0;counter-reset:look}
 .look{position:sticky;top:min(26px,calc(100svh - var(--h,640px) - 8px));margin-bottom:clamp(110px,20svh,180px)}
 .look:last-child{margin-bottom:0}
+.look{counter-increment:look}
+.look-no::before{content:counter(look,decimal-leading-zero)} /* 01, 02… whichever cards a version shows */
 .look-in{position:relative;padding:20px 14px 30px;color:var(--brown);transform-origin:50% 0;transform:scale(calc(1 - .055*var(--over,0)));will-change:transform}
 .look-in::before{content:'';position:absolute;inset:34px 14px 26px;box-shadow:0 20px 26px rgba(84,56,30,.42)}
 .look-bg,.look-shade{position:absolute;inset:0;border-radius:26px;overflow:hidden}

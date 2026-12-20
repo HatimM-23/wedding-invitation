@@ -82,7 +82,8 @@ async function fadeIn(){
 }
 // true once every picture the opening cannot do without is ready to draw, false if one of them failed
 const usable=i=>i.decode().catch(()=>{if(!(i.complete&&i.naturalWidth))throw new Error(i.src)});
-const other=n=>{const i=new Image();i.src=`${import.meta.env.BASE_URL}art/${n}.webp`;return i};
+// beside the landing photo, so this works from every version's address
+const other=n=>{const i=new Image();i.src=new URL(`${n}.webp`,photo.src).href;return i};
 const layers=Promise.all([...landing.querySelectorAll('img'),...page.querySelectorAll('.hang img'),other('paper'),other('arch-col')].map(usable)).then(()=>true,()=>false);
 // Pictures that have only just become visible can be drawn a moment late, and the letter would show without the
 // envelope around it. So the layers are drawn in place from the start, too faintly to see, and a tap only turns them up.

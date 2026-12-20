@@ -7,6 +7,17 @@ On this computer PowerShell blocks `npm`, so use `npm.cmd`:
     npm.cmd run dev:phone    # also visible to phones on the same Wi-Fi
     npm.cmd run build        # production files in dist/
 
+## Three versions
+The same invitation is published three times, each with only some of the functions:
+
+| Address | Functions | Card date |
+|---|---|---|
+| `/` | all five, 26 to 28 January (Indore and Dhule) | 26 . 01 . 2027 to 28 . 01 . 2027 |
+| `/dhule/` | Darees, Baraat & Nikah, Reception (27 and 28 January) | 27 . 01 . 2027 to 28 . 01 . 2027 |
+| `/nikah/` | Baraat & Nikah, Reception (28 January) | 28 . 01 . 2027 |
+
+Edit only the root `index.html`; all three are built from it. A part that only some versions show is wrapped in `<!-- for: full dhule --> … <!-- end -->`, naming the versions that keep it (`full` is the root one). Anything unwrapped is in all three. `dhule/index.html` and `nikah/index.html` are placeholders; `vite.config.js` builds their pages. The wardrobe numbers (01, 02…) come from the stylesheet, so they follow whichever cards a version shows. To rename an address, rename its folder and its entry in `versions` in `vite.config.js`. RSVPs from every version go to the same Sheet.
+
 ## Where things are
 - `index.html` — all wording, one labelled block per section.
 - `src/styles/` — one stylesheet per section (`base`, `landing`, `entrance`, `card`, `events`, `wardrobe`, `note`, `rsvp`); `reduced-motion` loads last.
