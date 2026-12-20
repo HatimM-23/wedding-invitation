@@ -7,12 +7,13 @@ import { fileURLToPath } from 'node:url'
 //   /         every function, 26 to 28 January
 //   /dhule/   27 and 28 January
 //   /nikah/   28 January
+//   /indore/  26 January
 // index.html holds all of it. A part that only some versions show is wrapped in
 //   <!-- for: full dhule --> ... <!-- end -->
-// naming the versions that keep it. dhule/index.html and nikah/index.html are only placeholders:
+// naming the versions that keep it. Each folder's index.html is only a placeholder:
 // their page is index.html with the other versions' parts left out.
 const root = dirname(fileURLToPath(import.meta.url))
-const versions = { '.': 'full', dhule: 'dhule', nikah: 'nikah' } // folder: version
+const versions = { '.': 'full', dhule: 'dhule', nikah: 'nikah', indore: 'indore' } // folder: version
 
 const marker = /<!-- for: ([^>]*?) -->([\s\S]*?)<!-- end -->/g
 function only(html, version) {
